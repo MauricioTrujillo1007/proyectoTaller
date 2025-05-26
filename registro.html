@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trumar</title>
+    <link rel="stylesheet" href="Style/formR.css">
+</head>
+
+<body>
+    <div class="login-box">
+        <form action="registro.php" method="post" class="formulario">
+            <h1>Registro de usuario</h1>
+
+            <input class="formulario_input" type="text" name="nombre" required placeholder="Nombre">
+            <input class="formulario_input" type="text" name="ap_paterno" required placeholder="Apellido paterno">
+            <input class="formulario_input" type="text" name="ap_materno" required placeholder="Apellido materno">
+            <input class="formulario_input" type="text" name="correo" required placeholder="Correo">
+            <input class="formulario_input" type="password" name="contraseña" required placeholder="Contraseña">
+            <input class="formulario_input" type="password" name="contraseña2" required placeholder="Repetir contraseña">
+            <input class="formulario_input formulario_submit" type="submit" value="Guardar" class="primary_action">
+            <div class="submit">
+                <a href="index.html" class="btn">Volver</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
