@@ -1,11 +1,6 @@
 <?php
-// Crear una nueva conexión MySQLi
-$conexion = new mysqli("localhost", "root", "", "taller");
-
-// Comprobar la conexión
-if ($conexion->connect_error) {
-    die("Error" . $conexion->connect_error);
-}
+require 'auth.php';
+require 'conexion.php';
 
 // Obtener la lista de tipos de refacciones
 $sqlTipo = "SELECT id_tRefa, nombre_refa FROM tiposRefa";
@@ -59,7 +54,7 @@ if ($resulthCompra === false) {
 }
 
 // Insertar una nueva venta si se ha enviado el formulario
-if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+if ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['nombre_venta'], $_GET['fecha_venta'], $_GET['costo_venta'], $_GET['cantidad_venta'], $_GET['id_tRefa'])) {
     $nombre_venta = $_GET['nombre_venta'];
     $fecha_venta = $_GET['fecha_venta'];
     $costo_venta = $_GET['costo_venta'];

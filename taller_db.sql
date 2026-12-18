@@ -7,8 +7,8 @@ CREATE TABLE IF NOT EXISTS usuarios(
     nombre_usuario VARCHAR(100),
     ap_paterno VARCHAR(100),
     ap_materno VARCHAR(100),
-    correo VARCHAR(100),
-    contraseña VARCHAR(100)
+    correo VARCHAR(100) UNIQUE,
+    contraseña VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS clientes(
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS tiposrefa(
 CREATE TABLE IF NOT EXISTS stockRefa(
     id_stockRefa INT AUTO_INCREMENT PRIMARY KEY,
     nombre_refaStock VARCHAR(50),
-    stock DECIMAL(10,0),
+    stock INT DEFAULT 0,
     dueño VARCHAR(50),
     id_tRefa INT,
     FOREIGN KEY (id_tRefa) REFERENCES tiposrefa(id_tRefa)
@@ -36,8 +36,8 @@ CREATE TABLE IF NOT EXISTS historialVentas(
     id_hVentas INT AUTO_INCREMENT PRIMARY KEY,
     nombre_venta VARCHAR(50),
     fecha_venta DATE,
-    costo_venta VARCHAR(50),
-    cantidad_venta DECIMAL(10,0),
+    costo_venta DECIMAL(10,2),
+    cantidad_venta INT,
     id_tRefa INT,
     id_stockRefa INT,
     FOREIGN KEY (id_tRefa) REFERENCES tiposRefa(id_tRefa),
@@ -48,8 +48,8 @@ CREATE TABLE IF NOT EXISTS historialCompras(
     id_hCompras INT AUTO_INCREMENT PRIMARY KEY,
     nombre_compra VARCHAR(50),
     fecha_compra DATE,
-    costo_compra VARCHAR(50),
-    cantidad_compra DECIMAL(10,0),
+    costo_compra DECIMAL(10,2),
+    cantidad_compra INT,
     id_tRefa INT,
     id_stockRefa INT,
     FOREIGN KEY (id_tRefa) REFERENCES tiposRefa(id_tRefa),
@@ -66,5 +66,5 @@ CREATE TABLE IF NOT EXISTS trabajos(
     descripcion TEXT,
     fecha_entrada DATE,
     fecha_salida DATE,
-    total DECIMAL(10,0)
+    total DECIMAL(10,2)
 );

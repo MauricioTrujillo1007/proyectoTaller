@@ -1,11 +1,6 @@
 <?php
-// Crear una nueva conexión MySQLi
-$conexion = new mysqli("localhost", "root", "", "taller");
-
-// Comprobar la conexión
-if ($conexion->connect_error) {
-    die("Error" . $conexion->connect_error);
-}
+require 'auth.php';
+require 'conexion.php';
 
 // Obtener la lista de tipos de refacciones
 $sqlTipo = "SELECT id_tRefa, nombre_refa FROM tiposRefa";
@@ -44,15 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
     $stmt->close();
 
-    $sqlUptadate = "UPDATE stockRefa
-                SET stock = stock - (SELECT cantidad_venta FROM historialVentas WHERE historialVentas.nombre_venta LIKE '$nombre_venta%%')
-                WHERE stockRefa.nombre_refaStock LIKE '$nombre_venta%%'";
-
-    if ($conexion->query($sqlUptadate) === TRUE) {
-
-    } else {
-        echo "Error al actualizar: " . $conexion->error;
-    }
+    $stmtStock = $conexion->prepare('UPDATE stockRefa SET stock = stock - ? WHERE nombre_refaStock = ?');
+    $stmtStock->bind_param('is', $cantidad_venta, $nombre_venta);
+    $stmtStock->execute();
+    $stmtStock->close();
 }
 
 // Obtener la lista de ventas con el tipo
@@ -85,12 +75,12 @@ $conexion->close();
 <body>
     <h1>Historial de venta de refacciones</h1>
     <div class="links">
-        <a href="menu.html" class="btn">Inicio</a>
+        <a href="menu.php" class="btn">Inicio</a>
         <a href="trabajos.php" class="btn">Trabajos</a>
         <a href="clientes.php" class="btn">Clientes</a>
         <a href="refacciones.php" class="btn">Refacciones</a>
         <a href="historialRefaccionesCompras.php" class="btn">Historial de compras de refacciones</a>
-        <a href="index.html" class="btn">Salir</a>
+        <a href="logout.php" class="btn">Salir</a>
     </div>
     
     <form method="post" class="formulario">

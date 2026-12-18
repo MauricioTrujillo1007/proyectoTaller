@@ -1,10 +1,6 @@
 <?php
-$conexion = new mysqli("localhost","root","","taller");
-
-if($conexion->connect_error) {
-    die("Error". $conexion->connect_error);
-}
-
+require 'auth.php';
+require 'conexion.php';
 // Insertar un nuevo cliente
 if($_SERVER['REQUEST_METHOD'] == "POST") {
     $nombre_cliente = $_POST['nombre_cliente'];
@@ -53,12 +49,12 @@ $conexion->close();
 <body>
     <h1>Clientes</h1>
     <div class="links">
-        <a href="menu.html" class="btn">Inicio</a>
+        <a href="menu.php" class="btn">Inicio</a>
         <a href="trabajos.php" class="btn">Trabajos</a>
         <a href="refacciones.php" class="btn">Refacciones</a>
         <a href="historialRefaccionesCompras.php" class="btn">Historial de compras de refacciones</a>
         <a href="historialRefaccionesVentas.php" class="btn">Historial de ventas de refacciones</a>
-        <a href="index.html" class="btn">Salir</a>
+        <a href="logout.php" class="btn">Salir</a>
     </div>
 
     <form method="post" class="formulario">

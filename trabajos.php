@@ -1,9 +1,6 @@
 <?php
-$conexion = new mysqli("localhost", "root", "", "taller");
-
-if ($conexion->connect_error) {
-    die("Error" . $conexion->connect_error);
-}
+require 'auth.php';
+require 'conexion.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $cliente = $_POST['cliente'];
@@ -61,12 +58,12 @@ $conexion->close();
 <body>
     <h1>Trabajos</h1>
     <div class="links">
-        <a href="menu.html" class="btn">Inicio</a>
+        <a href="menu.php" class="btn">Inicio</a>
         <a href="clientes.php" class="btn">Clientes</a>
         <a href="refacciones.php" class="btn">Refacciones</a>
         <a href="historialRefaccionesCompras.php" class="btn">Historial de compras de refacciones</a>
         <a href="historialRefaccionesVentas.php" class="btn">Historial de ventas de refacciones</a>
-        <a href="index.html" class="btn">Salir</a>
+        <a href="logout.php" class="btn">Salir</a>
     </div>
     <form method="post" class="formulario">
         <div>
@@ -99,7 +96,7 @@ $conexion->close();
             <th>Fecha de entrada</th>
             <th>Fecha de salida</th>
             <th>Total</th>
-            <th>Descrpcion</th>
+            <th>Descripción</th>
         </tr>
         
         <?php foreach ($Trabajos as $trabajo): ?>

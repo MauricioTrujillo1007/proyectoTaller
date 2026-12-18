@@ -1,54 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+require 'conexion.php';
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRUMAR</title>
-</head>
+$nombre = trim($_POST['nombre'] ?? '');
+$ap_paterno = trim($_POST['ap_paterno'] ?? '');
+$ap_materno = trim($_POST['ap_materno'] ?? '');
+$correo = trim($_POST['correo'] ?? '');
+$contraseña = $_POST['contraseña'] ?? '';
+$contraseña2 = $_POST['contraseña2'] ?? '';
 
-<body>
-    <script>
-        function goBack() {
-            window.history.back();
-        }
-    </script>
+if ($contraseña !== $contraseña2) {
+    echo 'Las contraseñas no coinciden. <a href="registro.html">Volver</a>';
+    exit();
+}
 
-    <?php
-    $conexion = new mysqli("localhost", "root", "", "taller");
+$stmt = $conexion->prepare('SELECT id_usuarios FROM usuarios WHERE correo = ?');
+$stmt->bind_param('s', $correo);
+$stmt->execute();
 
+if ($stmt->get_result()->num_rows > 0) {
+    echo 'El correo electrónico ya está en uso. <a href="registro.html">Volver</a>';
+    exit();
+}
+$stmt->close();
 
-    if ($conexion->connect_error) {
-        die("Error de conexión: " . $conexion->connect_error);
-    }
+$contrasena_cod = password_hash($contraseña, PASSWORD_DEFAULT);
+$stmt = $conexion->prepare(
+    'INSERT INTO usuarios (nombre_usuario, ap_paterno, ap_materno, correo, contraseña) VALUES (?, ?, ?, ?, ?)'
+);
+$stmt->bind_param('sssss', $nombre, $ap_paterno, $ap_materno, $correo, $contrasena_cod);
+$stmt->execute();
+$stmt->close();
 
-    $nombre = $_POST["nombre"];
-    $ap_paterno = $_POST["ap_paterno"];
-    $ap_materno = $_POST["ap_paterno"];
-    $correo = $_POST["correo"];
-    $contraseña = $_POST["contraseña"];
-    $contraseña2 = $_POST["contraseña2"];
-
-    if ($contraseña != $contraseña2) {
-        echo "xD";
-        echo "<button onclick='goBack()'>Volver</button>";
-        exit();
-    }
-
-    $consulta = "SELECT * FROM usuarios WHERE correo = '$correo'";
-
-    if ($conexion->query($consulta)->num_rows > 0) {
-        echo "<div class='alert alert-danger'>El correo electrónico ya está en uso.</div>";
-        echo "<button onclick='goBack()'>Volver</button>";
-        exit();
-    }
-
-    $contrasena_cod = password_hash($contraseña, PASSWORD_DEFAULT);
-    $consulta = "INSERT INTO usuarios (nombre_usuario, ap_paterno,ap_materno ,correo, contraseña) VALUES ('$nombre', '$ap_paterno', '$ap_materno', '$correo', '$contrasena_cod');";
-    $conexion->query($consulta);
-
-    header("Location: index.html");
-    ?>
-</body>
-
-</html>
+header('Location: index.html');
+exit();

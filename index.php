@@ -1,47 +1,22 @@
-¿<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trumar</title>
-</head>
-<body>
-    <?php
-    $conexion = new mysqli("localhost","root","","taller");
+<?php
+session_start();
+require 'conexion.php';
 
-    if($conexion->connect_error) {
-        die("Erro". $conexion->connect_error);
-    }
+$correo = trim($_POST['correo'] ?? '');
+$contraseña = $_POST['contraseña'] ?? '';
 
-    $correo = $_POST['correo'];
-    $contraseña = $_POST['contraseña'];
+$stmt = $conexion->prepare('SELECT id_usuarios, contraseña FROM usuarios WHERE correo = ?');
+$stmt->bind_param('s', $correo);
+$stmt->execute();
+$resultado = $stmt->get_result();
+$fila = $resultado->fetch_assoc();
 
-    $consulta = "SELECT id_usuarios, contraseña FROM usuarios WHERE correo ='$correo'";
-    $resultado = $conexion->query($consulta);
+if ($fila && password_verify($contraseña, $fila['contraseña'])) {
+    session_regenerate_id(true);
+    $_SESSION['id_usuario'] = $fila['id_usuarios'];
+    header('Location: menu.php');
+    exit();
+}
 
-    if($resultado->num_rows == 1) {
-        $fila = $resultado->fetch_assoc();
-
-        $id_usuario = $fila["id_usuario"];
-        $contraseña_hash = $fila["contraseña"];
-
-        if(password_verify($contraseña,$contraseña_hash)){
-            session_start();
-            $_SESSION["id_usuario"] = $id_usuario;
-
-            header("Location: menu.html");
-        }else{
-            echo"El usuario o la contraseña son incorrectos <br>";
-            echo"<a href=index.html>Regresar</a>";
-            exit();
-        }
-    }else{
-        echo"El usuario o la contraseña son incorrectos <br>";
-        echo"<a href=index.html>Regresar</a>";
-        exit();
-    }
-
-    
-    ?>
-</body>
-</html>
+echo 'El usuario o la contraseña son incorrectos <br>';
+echo '<a href="index.html">Regresar</a>';
